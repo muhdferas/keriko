@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1210"><meta name="description" content="Kerala's buses. Right on time. Search routes and bus services across Kerala.">
+  <link rel="manifest" href="/manifest.webmanifest"><link rel="stylesheet" href="/style.css">
+  <title>KERIKO — Kerala's buses. Right on time.</title>
+</head>
+<body>
+<header class="top"><a class="brand" href="/" aria-label="KERIKO home"><span class="brand-name">keriko<span class="wordmark-dot">.</span><small>Rooted in Kerala. Built for everyday journeys.</small></span></a>
+  <nav id="nav"><a href="/#search" data-i18n="findBuses">Find buses</a><a href="/routes" data-i18n="routes">Routes</a><a href="/stops" data-i18n="stops">Stops</a><a href="/#updates" data-i18n="serviceInfo">Service info</a></nav>
+  <div class="top-actions"><label class="language-label"><span class="sr-only">Language</span><select id="language" aria-label="Choose language"><option value="en">EN</option><option value="ml">മലയാളം</option></select></label><a class="admin-link" href="/admin" data-i18n="admin">Admin</a><button class="menu" id="menu" aria-label="Open navigation">☰</button></div>
+</header>
+<main>
+<div id="homeView">
+<section class="hero"><div class="hero-copy"><div class="eyebrow"><i></i><span data-i18n="keralaNetwork">KERALA BUS NETWORK</span><span class="eyebrow-ml">നമ്മുടെ കേരളം</span></div><h1 data-i18n="headline">Find your next bus.</h1><p class="hero-ml" lang="ml">നിങ്ങളുടെ അടുത്ത ബസ് കണ്ടെത്തൂ.</p><p class="hero-sub" data-i18n="subhead">Kerala’s buses. Right on time. Find a route, check a departure and travel with confidence.</p><div class="hero-meta"><span>⌖ <b>Kasaragod · Kanhangad</b></span><span>◷ <b data-i18n="updatedInfo">Schedules and service information</b></span></div></div>
+  <div class="search-card" id="search"><div class="card-title"><div><div class="eyebrow" data-i18n="planJourney">PLAN YOUR JOURNEY</div><h2 data-i18n="whereTo">Where are you going?</h2></div><span class="route-stamp">LOCAL</span></div>
+   <form id="searchForm"><label><span data-i18n="from">From</span><div class="input-wrap stop-picker"><i>●</i><select id="from" hidden aria-hidden="true" tabindex="-1"></select><button id="fromTrigger" class="stop-picker-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="fromOptions"><span id="fromSelected">Choose a stop</span><span class="stop-picker-caret" aria-hidden="true">⌄</span></button><div class="stop-picker-menu" id="fromOptions" role="listbox" aria-label="Origin stops" hidden></div></div></label><button class="swap" id="swap" type="button" aria-label="Swap origin and destination">↕</button><label><span data-i18n="to">To</span><div class="input-wrap stop-picker"><i>◎</i><select id="to" hidden aria-hidden="true" tabindex="-1"></select><button id="toTrigger" class="stop-picker-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="toOptions"><span id="toSelected">Choose a stop</span><span class="stop-picker-caret" aria-hidden="true">⌄</span></button><div class="stop-picker-menu" id="toOptions" role="listbox" aria-label="Destination stops" hidden></div></div></label>
+    <div class="row"><label><span data-i18n="journeyDate">Journey date</span><input type="date" id="date"></label><label><span data-i18n="busType">Bus type</span><select id="typeFilter"><option value="all" data-i18n="allTypes">All types</option><option value="private">Private</option><option value="ksrtc">KSRTC</option><option value="ordinary">Ordinary</option></select></label></div>
+    <button class="primary" type="submit"><span data-i18n="findBuses">Find buses</span><span>→</span></button>
+   </form><div class="popular"><span data-i18n="popular">POPULAR</span><button data-trip="Kasaragod|Kanhangad">Kasaragod → Kanhangad</button><button data-trip="Kanhangad|Kasaragod">Kanhangad → Kasaragod</button></div>
+  </div><div class="landscape" aria-hidden="true"><div class="moon"></div><div class="mountain mountain-one"></div><div class="mountain mountain-two"></div><div class="paddy"></div><div class="kerala-bus"><span>KERIKO</span><i></i><b></b></div><div class="landscape-caption">MALABAR <span>മലബാർ</span></div></div>
+</section>
+<div class="trust-banner"><span class="gold-dot"></span><p><b data-i18n="dataTrust">Travel information, with clear sources.</b> <span data-i18n="sampleWarning">Sample timetables are fictional and unverified. Check locally before travel.</span></p><span class="banner-ml" lang="ml">യാത്രാ വിവരങ്ങൾ ഉറവിടത്തോടൊപ്പം.</span></div>
+<section class="section depart-section" id="departures"><div class="section-head"><div><div class="eyebrow" data-i18n="yourOptions">YOUR OPTIONS</div><h2 id="resultTitle" data-i18n="upcomingDepartures">Upcoming departures</h2><p id="resultSub" data-i18n="departuresSub">Choose your journey to see available services.</p></div><span class="result-count" id="resultCount"></span></div>
+  <div class="filters"><label><span data-i18n="departAfter">Depart after</span><input type="time" id="timeFilter"></label><label><span data-i18n="route">Route</span><select id="routeFilter"><option value="all">All routes</option></select></label><label><span data-i18n="sortBy">Sort by</span><select id="sort"><option value="departure">Departure time</option><option value="fare">Lowest verified fare</option><option value="duration">Journey duration</option></select></label><label class="sample-toggle"><input type="checkbox" id="syntheticOnly" checked><span data-i18n="showSample">Show sample data</span></label></div><div id="results" class="results"></div>
+</section>
+<section class="section directory-section" id="routes"><div class="section-head"><div><div class="eyebrow" data-i18n="routeDirectory">ROUTE DIRECTORY</div><h2 data-i18n="popularRoutes">Popular routes</h2><p data-i18n="routeDirectorySub">Explore services and their stop sequences.</p></div><a class="text-link" href="/routes" data-i18n="viewAllRoutes">View all routes →</a></div><div id="routeGrid" class="route-grid"></div></section>
+<section class="section stop-directory" id="stopsPanel"><div class="section-head"><div><div class="eyebrow" data-i18n="stopDirectory">STOP DIRECTORY</div><h2 data-i18n="corridorStops">Stops along the corridor</h2></div><a class="text-link" href="/stops" data-i18n="viewAllStops">Browse stops →</a></div><div id="stopGrid" class="stop-grid"></div></section>
+<section class="section info-section" id="updates"><div><div class="eyebrow" data-i18n="serviceInfo">SERVICE INFORMATION</div><h2 data-i18n="serviceUpdates">Service updates</h2><p data-i18n="serviceUpdatesSub">Operator notes and travel information.</p></div><div id="updateList" class="update-list"></div></section>
+<section class="operator-strip"><div class="eyebrow" data-i18n="operators">OPERATORS</div><div id="operatorGrid" class="operator-grid"></div></section>
+</div>
+<section id="detailView" class="detail-view" hidden></section>
+<section id="directoryView" class="directory-page" hidden></section>
+<section id="adminView" class="admin-page" hidden></section>
+</main>
+<footer><a class="brand" href="/" aria-label="KERIKO home"><span class="brand-name">keriko<span class="wordmark-dot">.</span><small>Rooted in Kerala. Built for everyday journeys.</small></span></a><span data-i18n="footerNote">Kerala’s buses. Right on time.</span><span><a href="/#updates" data-i18n="serviceInfo">Service info</a> · <a href="/admin" data-i18n="admin">Admin</a></span></footer>
+<div id="toast" role="status" aria-live="polite"></div><script src="/app.js" defer></script>
+</body></html>
