@@ -1,0 +1,11 @@
+.DS_Store
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+busmap.sqlite3
+busmap.sqlite3-*
+keriko-v1-source/
+keriko-v1-source.zip
